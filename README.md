@@ -91,20 +91,12 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/ImmortalWrt-25.12-Kernel-6.12-82e8bbf-20261118T123854Z) · 编译时间：2026-11-18 12:38:54 UTC
-- [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
-
-| 项目 | 此固件版本 |
-| --- | --- |
-| 系统 | ImmortalWrt 25.12-SNAPSHOT `r0-82e8bbf` |
-| 内核 | Linux `6.12.112` |
-| 布局 | 普通 110m（`immortalwrt-110m`） |
-| Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
-| LuCI | `26.289.10016~36e3f0d` |
-| Argon | `3.0.0-r20261016` |
+> **首个版本尚未发布**：AuroraWrt 25.12 当前暂无可下载的正式固件。Releases 中现有的 25.12 条目均为更名前的早期 `ImmortalWrt`（Argon 界面）历史版本，请勿误作 AuroraWrt 下载。
+>
+> - [查看历史版本归档（早期 ImmortalWrt 25.12）](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 <!-- AX6000:25.12-6.12:END -->
 
-打开发行页后，请下载 **Assets 中的固件 ZIP 压缩包**（底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
+打开发行页后，请下载 **Assets 中以 `AuroraWrt-25.12-` 开头的固件 ZIP 压缩包**（`ImmortalWrt-25.12-` 开头为更名前的 Argon 界面早期版，底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
 
 | 包内文件 | 何时使用 |
 |---|---|
@@ -112,7 +104,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
 | `firmware/*squashfs-factory.bin` | **U-Boot 恢复页**：首次转换 `110m` 安装或系统恢复重刷 |
 | `bootloader/*-fip-fixed-parts.bin` | **RB06 普通 `110m` 引导（FIP）**：仅小米原厂首次刷机或更新引导使用，日常升级**无需重刷**，切勿传到 LuCI 网页 |
 
-> `sysupgrade.bin` 与 `factory.bin` 根据刷机入口二选一即可，无需先后连续刷入。历史只读归档可按需检索：[24.10（Linux 6.6）](https://github.com/SundayRX/AuroraWrt/releases?q=%2224.10-6.6%22) · [21.02（Linux 5.4）](https://github.com/SundayRX/AuroraWrt/releases?q=%2221.02-5.4%22)。
+> `sysupgrade.bin` 与 `factory.bin` 根据刷机入口二选一即可，无需先后连续刷入。历史只读归档可按需检索：[早期 ImmortalWrt 25.12](https://github.com/SundayRX/AuroraWrt/releases?q=%22ImmortalWrt-25.12%22) · [24.10（Linux 6.6）](https://github.com/SundayRX/AuroraWrt/releases?q=%2224.10-6.6%22) · [21.02（Linux 5.4）](https://github.com/SundayRX/AuroraWrt/releases?q=%2221.02-5.4%22)。
 
 ---
 
@@ -165,4 +157,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"b994819f8918c09d3ac25977af2cce60017b8d2b","run_attempt":"1","run_id":"46593914782"},"schema":1,"templates_sha256":"49dbf30fb2277756bf2f918cc13dce9ed45cfce75ddd4e6cacb9982518a977c8"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"c3b6afe97df89f73e3be44129bb96f9a37b9c46b","run_attempt":"1","run_id":"46613529734"},"schema":1,"templates_sha256":"fcc9f813076fef44cbfd930f681bc07ef110d1429e77286ad562fde46c5d3635"} -->

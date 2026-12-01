@@ -18,7 +18,7 @@
 动手前先准备好硬件环境与所需文件：
 
 1. **连接电脑与路由器**：使用网线将电脑**直连路由器 LAN 口**（不要插在 WAN 口），关闭电脑 Wi-Fi 以及同一 `192.168.31.x` 网段的虚拟网卡或 VPN 连接；全程保持路由器稳定供电。记录当前宽带账号密码与无线配置。
-2. **下载并校验 AuroraWrt 25.12 交付 ZIP**：从本仓库 Releases 下载最新普通 110m 发行包，按照 [刷前检验说明](README.md#verify-download) 校验压缩包 SHA-256，解压后核对包内 `SHA256SUMS`，确认以下两个文件齐全：
+2. **下载并校验 AuroraWrt 25.12 交付 ZIP**：从本仓库 Releases 下载名称以 `AuroraWrt-25.12-` 开头的最新普通 110m 发行包（请勿错选更名前的 `ImmortalWrt-25.12-` 历史归档），按照 [刷前检验说明](README.md#verify-download) 校验压缩包 SHA-256，解压后核对包内 `SHA256SUMS`，确认以下两个文件齐全：
    - `bootloader/mt7986_redmi_ax6000-fip-fixed-parts.bin`（`828313` 字节，固定 `immortalwrt-110m` 布局 FIP 引导）
    - `firmware/*squashfs-factory.bin`（配套 U-Boot 安装镜像）
 3. **准备终端与传输工具**：
