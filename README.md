@@ -91,9 +91,17 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-> **首个版本尚未发布**：AuroraWrt 25.12 当前暂无可下载的正式固件。Releases 中现有的 25.12 条目均为更名前的早期 `ImmortalWrt`（Argon 界面）历史版本，请勿误作 AuroraWrt 下载。
->
-> - [查看历史版本归档（早期 ImmortalWrt 25.12）](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-b994819-20261201T071950Z) · 编译时间：2026-12-01 07:19:50 UTC
+- [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
+
+| 项目 | 此固件版本 |
+| --- | --- |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-b994819` |
+| 内核 | Linux `6.12.112` |
+| 布局 | 普通 110m（`immortalwrt-110m`） |
+| Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
+| LuCI | `26.322.27569~476b525` |
+| Aurora | `1.7.0` |
 <!-- AX6000:25.12-6.12:END -->
 
 打开发行页后，请下载 **Assets 中以 `AuroraWrt-25.12-` 开头的固件 ZIP 压缩包**（`ImmortalWrt-25.12-` 开头为更名前的 Argon 界面早期版，底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
@@ -157,4 +165,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"c3b6afe97df89f73e3be44129bb96f9a37b9c46b","run_attempt":"1","run_id":"46613529734"},"schema":1,"templates_sha256":"fcc9f813076fef44cbfd930f681bc07ef110d1429e77286ad562fde46c5d3635"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"c3b6afe97df89f73e3be44129bb96f9a37b9c46b","run_attempt":"1","run_id":"46616664183"},"schema":1,"templates_sha256":"fcc9f813076fef44cbfd930f681bc07ef110d1429e77286ad562fde46c5d3635"} -->
