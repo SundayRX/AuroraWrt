@@ -91,12 +91,12 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-4fd6f7e-20261202T052845Z) · 编译时间：2026-12-02 05:28:45 UTC
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-579026a-20261203T032853Z) · 编译时间：2026-12-03 03:28:53 UTC
 - [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
-| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-4fd6f7e` |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-579026a` |
 | 内核 | Linux `6.12.112` |
 | 布局 | 普通 110m（`immortalwrt-110m`） |
 | Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
@@ -165,4 +165,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"4fd6f7ede84320beea3d4360ac5f4f3abf767bcd","run_attempt":"1","run_id":"46816029807"},"schema":1,"templates_sha256":"947385d47b61b7954abb7888865b4b5f2a555d6cb1ea054e329946bd9f5733d4"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"579026a17cccfa3dba7ef456a9ee51f3fd469ee4","run_attempt":"1","run_id":"47026176265"},"schema":1,"templates_sha256":"0964c01bce3c22cef743214204415b5ed8fa3a508f85c5472bdc5d68af979b0b"} -->
