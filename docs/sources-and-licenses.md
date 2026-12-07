@@ -27,7 +27,7 @@
 | 21.02 / Linux 5.4（历史归档） | 基于 [hanwckf/immortalwrt-mt798x](https://github.com/hanwckf/immortalwrt-mt798x) |
 | 24.10 Wi-Fi 7.6.7.3 配套 | 采用 [hanwckf 的厂商驱动配套](https://github.com/hanwckf/immortalwrt-mt798x)，并参考 [chasey-dev 的内核兼容适配](https://github.com/chasey-dev/immortalwrt-mt798x-rebase) |
 | LuCI 与官方软件源 | [ImmortalWrt LuCI](https://github.com/immortalwrt/luci)、[ImmortalWrt packages](https://github.com/immortalwrt/packages)、[OpenWrt routing](https://github.com/openwrt/routing)、[OpenWrt telephony](https://github.com/openwrt/telephony) 等 |
-| Aurora 极光主题 | `luci-theme-aurora`（v1.7.0，25.12 默认管理界面），采用 **Apache-2.0** 开源许可，随固件配套更新并保留原版权与许可声明 |
+| Aurora 极光主题 | `luci-theme-aurora`（v1.7.1，25.12 默认管理界面），采用 **Apache-2.0** 开源许可，随固件配套更新并保留原版权与许可声明 |
 | Argon 主题（历史默认） | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) 及 ImmortalWrt 配套版本；用于 21.02 / 24.10 历史版及早期 25.12 测试版 |
 | rtp2httpd | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd)（局域网组播/单播流媒体 HTTP 转发服务） |
 | 配套 U-Boot 引导（FIP） | [hanwckf/bl-mt798x](https://github.com/hanwckf/bl-mt798x)（基于 MediaTek ATF / U-Boot）。发行包 `bootloader/` 内置的 RB06 普通 110m FIP 来自 [20241115 发行版](https://github.com/hanwckf/bl-mt798x/releases/tag/20241115)，用法见 [安装指南](flashing/README.md) |

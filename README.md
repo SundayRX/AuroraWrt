@@ -12,7 +12,7 @@
   <a href="https://github.com/chasey-dev/immortalwrt-mt798x-rebase"><img src="https://img.shields.io/badge/OpenWrt-25.12-4f6ef7?style=flat-square" alt="OpenWrt 25.12" /></a>
   <a href="https://github.com/torvalds/linux"><img src="https://img.shields.io/badge/Linux-6.12%20LTS-0284c7?style=flat-square" alt="Linux 6.12 LTS" /></a>
   <a href="https://github.com/hanwckf/immortalwrt-mt798x"><img src="https://img.shields.io/badge/Wi--Fi-MTK%207.6.7.3-7c3aed?style=flat-square" alt="Wi-Fi MTK 7.6.7.3" /></a>
-  <a href="https://github.com/SundayRX/luci-theme-aurora"><img src="https://img.shields.io/badge/UI-Aurora%20v1.7.0-10b981?style=flat-square" alt="UI Aurora v1.7.0" /></a>
+  <a href="https://github.com/SundayRX/luci-theme-aurora"><img src="https://img.shields.io/badge/UI-Aurora%20v1.7.1-10b981?style=flat-square" alt="UI Aurora v1.7.1" /></a>
   <a href="https://github.com/hanwckf/bl-mt798x"><img src="https://img.shields.io/badge/Layout-110m-334155?style=flat-square" alt="Layout 110m" /></a>
 </p>
 
@@ -48,7 +48,7 @@
 |---|---|
 | **系统内核与架构** | 基于 OpenWrt / ImmortalWrt `25.12` 与 **Linux 6.12 LTS**，采用 OpenSSL 3.5 LTS、`fw4`（`nftables`）、**APK** 软件包管理与 MT7531 **DSA** 独立端口模型。 |
 | **无线驱动与硬件加速** | 搭载适配 6.12 内核的 MediaTek **`mt_wifi` 7.6.7.3** 厂商无线驱动（支持 `4×4 160 MHz` 频宽与双频信道分析），配合 **HNAT + WED** 硬件转发引擎降低 CPU 转发负载。 |
-| **Aurora 管理界面** | 内置 `luci-theme-aurora`（v1.7.0 · `Apache-2.0`），提供卡片式概览与深浅双色外观；纯本地静态资源、无外部 CDN 依赖，路由器端无常驻后台守护进程，不增加额外 RPC 轮询。 |
+| **Aurora 管理界面** | 内置 `luci-theme-aurora`（v1.7.1 · `Apache-2.0`），提供卡片式概览与深浅双色外观；纯本地静态资源、无外部 CDN 依赖，路由器端无常驻后台守护进程，不增加额外 RPC 轮询。 |
 | **家庭网络内置工具** | 集成系统级 **加密 DNS（DoH）**、**局域网 IPTV 组播转发**、**路由器配置向导**、**WAN 流量平衡与测速（FlowBalance）**、**多接口 MAC 地址管理**及基础流控与运维工具；默认配置保守，非必需服务均按需启用。 |
 
 > **软件包与历史归档**：25.12 采用 `.apk` 软件包格式（不兼容旧版 `.ipk`），安装第三方软件前请确认其适配 `fw4` 与当前内核。早期 `24.10`（Linux 6.6）与 `21.02`（Linux 5.4）版本保留于 [GitHub Releases](https://github.com/SundayRX/AuroraWrt/releases) 供只读查阅。
@@ -59,7 +59,7 @@
 
 ## Aurora 管理界面
 
-AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开源许可）**，配套的 **Aurora 矢量徽标**（[`docs/assets/aurora.svg`](docs/assets/aurora.svg)）以天青、靛蓝与星云紫渐变光带为视觉基础，为日常路由管理提供清晰一致的网页操作界面：
+AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开源许可）**，配套的 **Aurora 矢量徽标**（[`docs/assets/aurora.svg`](docs/assets/aurora.svg)）以天青、靛蓝与星云紫渐变光带为视觉基础，为日常路由管理提供清晰一致的网页操作界面：
 
 - **三态外观与强调色** — 支持跟随系统、浅色与深色模式无缝切换，首屏加载无闪烁；内置极光靛蓝、冰川青、翠玉绿、星云紫、极简石墨 5 套强调色及自定义 HEX 拾色器，可在 **系统 → Aurora 外观设置** 中实时预览并生效。
 - **卡片式概览与网口状态** — 四宫格关键指标、桌面端并排「内存 + 存储」卡片、四档温控自适应变色徽章，以及带 `TX / RX` 速率提示的横向网口胶囊，核心状态集中呈现。
@@ -91,17 +91,17 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-579026a-20261203T032853Z) · 编译时间：2026-12-03 03:28:53 UTC
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-deb8f32-20261207T001048Z) · 编译时间：2026-12-07 00:10:48 UTC
 - [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
-| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-579026a` |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-deb8f32` |
 | 内核 | Linux `6.12.112` |
 | 布局 | 普通 110m（`immortalwrt-110m`） |
 | Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
 | LuCI | `26.322.27569~476b525` |
-| Aurora | `1.7.0` |
+| Aurora | `1.7.1` |
 <!-- AX6000:25.12-6.12:END -->
 
 打开发行页后，请下载 **Assets 中以 `AuroraWrt-25.12-` 开头的固件 ZIP 压缩包**（`ImmortalWrt-25.12-` 开头为更名前的 Argon 界面早期版，底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
@@ -165,4 +165,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.0 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"579026a17cccfa3dba7ef456a9ee51f3fd469ee4","run_attempt":"1","run_id":"47026176265"},"schema":1,"templates_sha256":"0964c01bce3c22cef743214204415b5ed8fa3a508f85c5472bdc5d68af979b0b"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"deb8f327fffd5464a97afe6cbec9a1e29ced5c67","run_attempt":"1","run_id":"47719584767"},"schema":1,"templates_sha256":"534efe329fd4c2b668e14934645195a964aacdb4248c5ed90bde771d7acb61f6"} -->
