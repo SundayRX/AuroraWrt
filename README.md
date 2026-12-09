@@ -64,7 +64,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 - **三态外观与强调色** — 支持跟随系统、浅色与深色模式无缝切换，首屏加载无闪烁；内置极光靛蓝、冰川青、翠玉绿、星云紫、极简石墨 5 套强调色及自定义 HEX 拾色器，可在 **系统 → Aurora 外观设置** 中实时预览并生效。
 - **卡片式概览与网口状态** — 四宫格关键指标、桌面端并排「内存 + 存储」卡片、四档温控自适应变色徽章，以及带 `TX / RX` 速率提示的横向网口胶囊，核心状态集中呈现。
 - **双维语义网络标识** — 按网络类型区分色彩（WAN 珊瑚红、LAN 翠玉绿、2.4G 琥珀金、5G 靛蓝、IPTV 青碧色、专用隧道青色、停用状态灰色），并按边框形态区分实体网口、虚拟动态接口与 `lan4` + `VLAN 99` 等复合设备标签。
-- **快捷导航与说明收纳** — 支持可折叠图标侧栏、`Ctrl+K` / `Cmd+K` 全局命令跳转面板，可将纯文本参数说明收纳为 `?` 弹出气泡，并针对桌面端、平板与手机屏幕适配布局。
+- **快捷导航、说明收纳与多端适配** — 支持可折叠图标侧栏、`Ctrl+K` / `Cmd+K` 全局命令跳转面板，可将纯文本参数说明收纳为 `?` 弹出气泡，并针对桌面端、平板（含侧栏展开态）与手机屏幕优化表格及卡片响应式布局。
 - **本地静态资源、离线可用** — 不请求外部 CDN，断网环境也可正常加载管理页面；主题面向 LuCI 原生页面与系统内嵌组件设计，第三方独立界面插件保持原有样式，随固件版本同步更新。
 
 更多界面特性与温控档位说明，请参阅 [Aurora 极光界面详览](docs/systems/25.12-6.12.md#aurora-theme)。
@@ -91,12 +91,12 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-deb8f32-20261207T001048Z) · 编译时间：2026-12-07 00:10:48 UTC
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-0b96dd8-20261209T095105Z) · 编译时间：2026-12-09 09:51:05 UTC
 - [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
-| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-deb8f32` |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-0b96dd8` |
 | 内核 | Linux `6.12.112` |
 | 布局 | 普通 110m（`immortalwrt-110m`） |
 | Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
@@ -142,7 +142,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 |---|---|---|
 | **25.12 系统详情与改进清单** | Aurora 界面特性、系统组件、工程修复清单、使用须知与常见问题 | [docs/systems/25.12-6.12.md](docs/systems/25.12-6.12.md) |
 | **安装、升级与恢复指南** | 小米原厂首次刷机全流程、Web 升级、跨代迁移、APK 手动安装选项、升级备份去重与 U-Boot 恢复 | [docs/flashing/README.md](docs/flashing/README.md) |
-| **局域网、DHCP 与固定地址** | 网关/DHCP 原理、静态租约与 ARP 绑定区别、更改 `192.168.31.1` 网段 | [docs/features/lan.md](docs/features/lan.md) |
+| **局域网、DHCP 与固定地址** | 网关/DHCP 原理、静态租约与 ARP 绑定、拖动排序与主机名说明、更改 `192.168.31.1` 网段 | [docs/features/lan.md](docs/features/lan.md) |
 | **DNS、加密查询与转发协同** | 普通 DNS（含 WAN/WAN6）、系统级 DoH 与引导 IP、故障回退策略与排障 | [docs/features/dns.md](docs/features/dns.md) |
 | **多接口 MAC 地址管理** | 有线/VLAN/无线独立 MAC 编辑、OUI 厂商前缀生成器与出厂 MAC 恢复 | [docs/features/mac-address.md](docs/features/mac-address.md) |
 | **WAN 流量平衡与测速** | FlowBalance 默认参数、站点分组导入与测速、定时调度、忙时避让与单线隔离 | [docs/features/flowbalance.md](docs/features/flowbalance.md) |
@@ -165,4 +165,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"deb8f327fffd5464a97afe6cbec9a1e29ced5c67","run_attempt":"1","run_id":"47719584767"},"schema":1,"templates_sha256":"534efe329fd4c2b668e14934645195a964aacdb4248c5ed90bde771d7acb61f6"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"0b96dd8fb1085befbd890d6eb1a9fbea5c73038a","run_attempt":"1","run_id":"48272618741"},"schema":1,"templates_sha256":"d70fcfd4643f6827acf03c840e4ef5f1adda78e534e4d615ce4ccd7ff1e99cf6"} -->
