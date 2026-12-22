@@ -1,6 +1,6 @@
 # 来源与许可
 
-[返回首页](../README.md) · [AuroraWrt 25.12 / 6.12](systems/25.12-6.12.md) · [安装指南](flashing/README.md)
+[返回首页](../README.md) · [AuroraWrt 25.12 / 6.12](systems/25.12-6.12.md) · [安装指南](flashing/README.md) · [安全修复](security.md)
 
 本固件基于 OpenWrt / ImmortalWrt，采用 MediaTek 无线与硬件加速组件，并整合 hanwckf、padavanonly、chasey-dev 等项目的适配成果。25.12 系列的初始主源码取自 [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)，由本项目继续定制与维护。
 

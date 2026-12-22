@@ -21,6 +21,7 @@
   <a href="docs/flashing/README.md">安装与升级</a> &nbsp;·&nbsp;
   <a href="#选择版本">系统概览</a> &nbsp;·&nbsp;
   <a href="docs/features/README.md">功能指南</a> &nbsp;·&nbsp;
+  <a href="docs/security.md">安全修复</a> &nbsp;·&nbsp;
   <a href="docs/sources-and-licenses.md">来源与许可</a>
 </p>
 
@@ -91,12 +92,12 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-856aeef-20261215T025452Z) · 编译时间：2026-12-15 02:54:52 UTC
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-db375dd-20261222T140143Z) · 编译时间：2026-12-22 14:01:43 UTC
 - [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
-| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-856aeef` |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-db375dd` |
 | 内核 | Linux `6.12.112` |
 | 布局 | 普通 110m（`immortalwrt-110m`） |
 | Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
@@ -141,6 +142,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 | 文档主题 | 核心涵盖内容 | 阅读入口 |
 |---|---|---|
 | **25.12 系统详情与改进清单** | Aurora 界面特性、系统组件、工程修复清单、使用须知与常见问题 | [docs/systems/25.12-6.12.md](docs/systems/25.12-6.12.md) |
+| **安全漏洞修复清单** | 已修复漏洞官方编号（CVE / GHSA）、漏洞公开日期、严重度评分、危害影响与修复基线版本 | [docs/security.md](docs/security.md) |
 | **安装、升级与恢复指南** | 小米原厂首次刷机全流程、Web 升级、跨代迁移、APK 手动安装选项、升级备份去重与 U-Boot 恢复 | [docs/flashing/README.md](docs/flashing/README.md) |
 | **局域网、DHCP 与固定地址** | 网关/DHCP 原理、静态租约与 ARP 绑定、拖动排序与主机名说明、更改 `192.168.31.1` 网段 | [docs/features/lan.md](docs/features/lan.md) |
 | **DNS、加密查询与转发协同** | 普通 DNS（含 WAN/WAN6）、系统级 DoH 与引导 IP、故障回退策略与排障 | [docs/features/dns.md](docs/features/dns.md) |
@@ -165,4 +167,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"856aeef9f951ed7225558aa0d4e276a97b04c324","run_attempt":"1","run_id":"49448764045"},"schema":1,"templates_sha256":"57fbfc750978e0a73354a5b40a44ff079acb35a63f115ca07f7bce8be32905ee"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"db375ddd7c17e6df7a5c85c7baf21b484b4e63bb","run_attempt":"1","run_id":"51073875260"},"schema":1,"templates_sha256":"5ac7c1d912298825c338052e2f146917d310fa2f0dd5cc15724827f5816b6bb0"} -->

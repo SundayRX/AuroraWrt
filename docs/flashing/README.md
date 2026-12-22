@@ -1,6 +1,6 @@
 # 安装、升级与恢复指南
 
-[返回首页](../../README.md) · [AuroraWrt 25.12 / 6.12](../systems/25.12-6.12.md) · [功能教程](../features/README.md) · [来源与许可](../sources-and-licenses.md)
+[返回首页](../../README.md) · [AuroraWrt 25.12 / 6.12](../systems/25.12-6.12.md) · [功能教程](../features/README.md) · [安全修复](../security.md) · [来源与许可](../sources-and-licenses.md)
 
 **本目录指南**：总览（当前页） · [原厂首次安装](first-install.md) · [网页升级与配置迁移](upgrade.md) · [U-Boot 恢复与回退原厂](recovery.md)
 
