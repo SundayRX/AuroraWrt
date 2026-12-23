@@ -7,7 +7,7 @@
 本指南面向仍运行**小米官方原厂固件**的 Redmi AX6000（型号 RB06，MT7986），完整覆盖从原厂初始化后开启官方调试模式与 SSH、备份本机底层分区、写入普通 110m FIP 引导，到通过 U-Boot 安装 AuroraWrt 25.12 系统的全部操作步骤。
 
 > **整体流程一览**：核对官方基线版本 → 浏览器开启调试模式与 SSH → 备份原机底层分区（两处留存）→ 上传并写入 110m FIP 引导 → 进入 U-Boot 上传 `factory.bin` → 首次启动设置密码与上网。  
-> **无需先降级或绕道刷 21.02**：直接从本仓库下载 **AuroraWrt 25.12** 发行 ZIP，取出其中的 `bootloader/mt7986_redmi_ax6000-fip-fixed-parts.bin` 与 `firmware/*squashfs-factory.bin` 即可一次完成安装。
+> **一步直接安装最新版本**：直接从本仓库下载最新的 **AuroraWrt 25.12** 发行 ZIP，取出其中的 `bootloader/mt7986_redmi_ax6000-fip-fixed-parts.bin` 与 `firmware/*squashfs-factory.bin` 即可一次完成安装。
 
 ---
 
@@ -18,7 +18,7 @@
 动手前先准备好硬件环境与所需文件：
 
 1. **连接电脑与路由器**：使用网线将电脑**直连路由器 LAN 口**（不要插在 WAN 口），关闭电脑 Wi-Fi 以及同一 `192.168.31.x` 网段的虚拟网卡或 VPN 连接；全程保持路由器稳定供电。记录当前宽带账号密码与无线配置。
-2. **下载并校验 AuroraWrt 25.12 交付 ZIP**：从本仓库 Releases 下载名称以 `AuroraWrt-25.12-` 开头的最新普通 110m 发行包（请勿错选更名前的 `ImmortalWrt-25.12-` 历史归档），按照 [刷前检验说明](README.md#verify-download) 校验压缩包 SHA-256，解压后核对包内 `SHA256SUMS`，确认以下两个文件齐全：
+2. **下载并校验 AuroraWrt 25.12 交付 ZIP**：从本仓库 Releases 下载名称以 `AuroraWrt-25.12-` 开头的最新普通 110m 正式发行包（切勿下载已停更的旧系统或早期历史旧版），按照 [刷前检验说明](README.md#verify-download) 校验压缩包 SHA-256，解压后核对包内 `SHA256SUMS`，确认以下两个文件齐全：
    - `bootloader/mt7986_redmi_ax6000-fip-fixed-parts.bin`（`828313` 字节，固定 `immortalwrt-110m` 布局 FIP 引导）
    - `firmware/*squashfs-factory.bin`（配套 U-Boot 安装镜像）
 3. **准备终端与传输工具**：

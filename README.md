@@ -52,7 +52,7 @@
 | **Aurora 管理界面** | 内置 `luci-theme-aurora`（v1.7.1 · `Apache-2.0`），提供卡片式概览与深浅双色外观；纯本地静态资源、无外部 CDN 依赖，路由器端无常驻后台守护进程，不增加额外 RPC 轮询。 |
 | **家庭网络内置工具** | 集成系统级 **加密 DNS（DoH）**、**局域网 IPTV 组播转发**、**路由器配置向导**、**WAN 流量平衡与测速（FlowBalance）**、**多接口 MAC 地址管理**及基础流控与运维工具；默认配置保守，非必需服务均按需启用。 |
 
-> **软件包与历史归档**：25.12 采用 `.apk` 软件包格式（不兼容旧版 `.ipk`），安装第三方软件前请确认其适配 `fw4` 与当前内核。早期 `24.10`（Linux 6.6）与 `21.02`（Linux 5.4）版本保留于 [GitHub Releases](https://github.com/SundayRX/AuroraWrt/releases) 供只读查阅。
+> **软件包格式**：AuroraWrt 25.12 采用 `.apk` 软件包格式（不兼容旧版 `.ipk`），安装第三方软件前请确认其适配 `fw4` 与当前内核。
 
 ---
 
@@ -93,7 +93,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 
 <!-- AX6000:25.12-6.12:START -->
 - [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-db375dd-20261222T140143Z) · 编译时间：2026-12-22 14:01:43 UTC
-- [全部版本与历史固件](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
+- [查看全部 AuroraWrt 25.12 发行版](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
@@ -105,15 +105,18 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 | Aurora | `1.7.1` |
 <!-- AX6000:25.12-6.12:END -->
 
-打开发行页后，请下载 **Assets 中以 `AuroraWrt-25.12-` 开头的固件 ZIP 压缩包**（`ImmortalWrt-25.12-` 开头为更名前的 Argon 界面早期版，底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
+打开发行页后，请下载 **Assets 中以 `AuroraWrt-25.12-` 开头的最新固件 ZIP 压缩包**（底部的 `Source code` 归档不能用于刷机；ZIP 文件名末尾 `Z` 代表 UTC 编译时刻）。解压并使用 `SHA256SUMS` 完成 [下载完整性校验](docs/flashing/README.md#verify-download) 后，按你的刷机入口选用对应文件：
 
 | 包内文件 | 何时使用 |
 |---|---|
-| `firmware/*squashfs-sysupgrade.bin` | **已有普通 `110m` 系统**：通过 LuCI「系统 → 备份/升级」在线更新或回退 |
+| `firmware/*squashfs-sysupgrade.bin` | **已有普通 `110m` 系统**：通过 LuCI「系统 → 备份/升级」在线更新 |
 | `firmware/*squashfs-factory.bin` | **U-Boot 恢复页**：首次转换 `110m` 安装或系统恢复重刷 |
 | `bootloader/*-fip-fixed-parts.bin` | **RB06 普通 `110m` 引导（FIP）**：仅小米原厂首次刷机或更新引导使用，日常升级**无需重刷**，切勿传到 LuCI 网页 |
 
-> `sysupgrade.bin` 与 `factory.bin` 根据刷机入口二选一即可，无需先后连续刷入。历史只读归档可按需检索：[早期 ImmortalWrt 25.12](https://github.com/SundayRX/AuroraWrt/releases?q=%22ImmortalWrt-25.12%22) · [24.10（Linux 6.6）](https://github.com/SundayRX/AuroraWrt/releases?q=%2224.10-6.6%22) · [21.02（Linux 5.4）](https://github.com/SundayRX/AuroraWrt/releases?q=%2221.02-5.4%22)。
+> `sysupgrade.bin` 与 `factory.bin` 根据刷机入口二选一即可，无需先后连续刷入。
+
+> [!CAUTION]
+> **安全警告：所有已停更的旧系统及早期历史旧版固件均存在较大已知安全漏洞（包含未认证远程代码执行、拒绝服务与网络协议栈缺陷等），不再提供下载说明，且强烈不建议继续下载、回退或使用。** 请始终下载并升级至当前维护的 **AuroraWrt 25.12** 最新正式发行版，详细修复记录见 [安全漏洞修复清单](docs/security.md)。
 
 ---
 
@@ -134,7 +137,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 2. **配置宽带上网** — 进入 **网络 → 接口 → WAN**：光猫桥接拨号选 **PPPoE** 填写账号密码；光猫已拨号或接入上级路由保持 **DHCP 客户端**。
 3. **开启无线与扩展功能** — 配置 2.4 GHz / 5 GHz Wi-Fi 并验证联网后，再按需启用 DoH、IPTV 或其他扩展插件。
 
-- **同系列平滑升级**：从本仓库早期 `ImmortalWrt 25.12` 或兼容 `25.12` 版本升级，支持保留配置平滑过渡；**从 `21.02` / `24.10` 跨代升级或回退务必取消勾选“保留配置”**。
+- **升级配置说明**：在兼容的 `25.12` 版本间升级支持保留配置平滑过渡；若设备当前仍运行早期已停更跨代旧系统，升级至 **AuroraWrt 25.12** 时**务必取消勾选“保留配置”**，刷后重设网络并重装匹配的 `.apk` 插件。
 - **U-Boot 多布局提醒**：若使用多布局版 `hanwckf` U-Boot 刷机，下拉菜单务必选择 **`immortalwrt-110m`**（切勿选 `default`）。
 
 ### 使用文档导航
@@ -167,4 +170,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"db375ddd7c17e6df7a5c85c7baf21b484b4e63bb","run_attempt":"1","run_id":"51073875260"},"schema":1,"templates_sha256":"5ac7c1d912298825c338052e2f146917d310fa2f0dd5cc15724827f5816b6bb0"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"97d8fcb91241814bb181cafcb6fe57288f5a1fef","run_attempt":"1","run_id":"51207194181"},"schema":1,"templates_sha256":"c1809db67db706770e98080f8f110901f30bb34db9e8b78cfbd58e9e5f55fcd3"} -->
