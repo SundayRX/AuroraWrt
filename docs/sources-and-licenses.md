@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [AuroraWrt 25.12 / 6.12](systems/25.12-6.12.md) · [安装指南](flashing/README.md) · [安全修复](security.md)
 
-本固件基于 OpenWrt / ImmortalWrt，采用 MediaTek 无线与硬件加速组件，并整合 hanwckf、padavanonly、chasey-dev 等项目的适配成果。25.12 系列的初始主源码取自 [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase)，由本项目继续定制与维护。
+本固件基于 OpenWrt / ImmortalWrt 与 Linux 6.12 LTS，采用 MediaTek 无线与硬件加速组件；当前 25.12 系列系统主线、内核升级及安全补丁由本项目直接对接官方 OpenWrt 25.12 与 Linux 6.12 LTS 独立维护。
 
 固件内所有上游组件原有的版权声明与开源/专有许可条款继续适用。
 
@@ -21,16 +21,15 @@
 
 | 模块 / 系列 | 上游项目与归属说明 |
 |---|---|
-| 系统底座 | [OpenWrt](https://openwrt.org/) / [ImmortalWrt](https://github.com/immortalwrt/immortalwrt) 及其上游基础组件 |
-| 25.12 / Linux 6.12 主源码 | 初始主源码取自 [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase) 的 25.12 系列，由本项目继续定制、修复与维护 |
-| MediaTek 无线与平台适配参考 | 整合 [hanwckf/immortalwrt-mt798x](https://github.com/hanwckf/immortalwrt-mt798x)、[padavanonly/immortalwrt-mt798x-6.6](https://github.com/padavanonly/immortalwrt-mt798x-6.6) 与 [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase) 的 MT7986 无线驱动配套与平台适配成果 |
+| 系统底座与内核维护 | [OpenWrt](https://openwrt.org/) / [ImmortalWrt](https://github.com/immortalwrt/immortalwrt) 与 [Linux 6.12 LTS](https://www.kernel.org/)（当前系统组件、内核版本与安全补丁均直接对接官方上游独立维护） |
+| MediaTek 无线与管理配套 | 基于 MediaTek MT7986 无线驱动及 [hanwckf/immortalwrt-mt798x](https://github.com/hanwckf/immortalwrt-mt798x) 衍生的 `luci-app-mtwifi-cfg`、`datconf` 等配套组件 |
+| MTK ucode 工具组件与历史初始导入 | 25.12 早期初始导入基线及 `mtwifi-cfg-ucode`、`hnat-detect`、`l1parser`、`iwinfo-ucode`、`datconf` ucode 绑定等组件原开源归属为 [chasey-dev/immortalwrt-mt798x-rebase](https://github.com/chasey-dev/immortalwrt-mt798x-rebase) 与 [chasey-dev/l1parser](https://github.com/chasey-dev/l1parser)（相关组件保留原有 GPL-2.0 / LGPL-2.1 版权与许可，当前系统主线与内核不再跟随该分支） |
 | LuCI 与官方软件源 | [ImmortalWrt LuCI](https://github.com/immortalwrt/luci)、[ImmortalWrt packages](https://github.com/immortalwrt/packages)、[OpenWrt routing](https://github.com/openwrt/routing)、[OpenWrt telephony](https://github.com/openwrt/telephony) 等 |
 | Aurora 极光主题 | `luci-theme-aurora`（v1.7.1，25.12 默认管理界面），采用 **Apache-2.0** 开源许可，随固件配套更新并保留原版权与许可声明 |
-| Argon 主题参考 | [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) 及 ImmortalWrt 配套版本（原开源版权与许可保留） |
 | rtp2httpd | [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd)（局域网组播/单播流媒体 HTTP 转发服务） |
 | 配套 U-Boot 引导（FIP） | [hanwckf/bl-mt798x](https://github.com/hanwckf/bl-mt798x)（基于 MediaTek ATF / U-Boot）。发行包 `bootloader/` 内置的 RB06 普通 110m FIP 来自 [20241115 发行版](https://github.com/hanwckf/bl-mt798x/releases/tag/20241115)，用法见 [安装指南](flashing/README.md) |
 
-本固件完整保留了 `hanwckf` 无线组件的版权声明，以及 `padavanonly`、`chasey-dev` 与其他上游贡献者的来源归属与许可文件。
+本固件完整保留了所有上游组件原作者（含 OpenWrt / ImmortalWrt、MediaTek、`hanwckf`、`chasey-dev` 等）的版权声明与开源许可文件。
 
 - 当前 25.12 系列的工程改进与详细功能说明见 [AuroraWrt 25.12 系统说明](systems/25.12-6.12.md#fixes)，已修复安全漏洞见 [安全漏洞修复清单](security.md)。
 

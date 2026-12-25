@@ -9,9 +9,9 @@
 <p><code>Redmi AX6000 (RB06 · 110m)</code> · 面向联发科 MT7986 的定制路由器固件</p>
 
 <p>
-  <a href="https://github.com/chasey-dev/immortalwrt-mt798x-rebase"><img src="https://img.shields.io/badge/OpenWrt-25.12-4f6ef7?style=flat-square" alt="OpenWrt 25.12" /></a>
+  <a href="https://github.com/openwrt/openwrt/tree/openwrt-25.12"><img src="https://img.shields.io/badge/OpenWrt-25.12-4f6ef7?style=flat-square" alt="OpenWrt 25.12" /></a>
   <a href="https://github.com/torvalds/linux"><img src="https://img.shields.io/badge/Linux-6.12%20LTS-0284c7?style=flat-square" alt="Linux 6.12 LTS" /></a>
-  <a href="https://github.com/hanwckf/immortalwrt-mt798x"><img src="https://img.shields.io/badge/Wi--Fi-MTK%207.6.7.3-7c3aed?style=flat-square" alt="Wi-Fi MTK 7.6.7.3" /></a>
+  <a href="docs/systems/25.12-6.12.md"><img src="https://img.shields.io/badge/Wi--Fi-MTK%207.6.7.3-7c3aed?style=flat-square" alt="Wi-Fi MTK 7.6.7.3" /></a>
   <a href="https://github.com/SundayRX/luci-theme-aurora"><img src="https://img.shields.io/badge/UI-Aurora%20v1.7.1-10b981?style=flat-square" alt="UI Aurora v1.7.1" /></a>
   <a href="https://github.com/hanwckf/bl-mt798x"><img src="https://img.shields.io/badge/Layout-110m-334155?style=flat-square" alt="Layout 110m" /></a>
 </p>
@@ -92,13 +92,13 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 ## 获取 AuroraWrt 25.12
 
 <!-- AX6000:25.12-6.12:START -->
-- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-db375dd-20261222T140143Z) · 编译时间：2026-12-22 14:01:43 UTC
+- [下载最新版本与查看说明](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-3170b6b-20261225T150242Z) · 编译时间：2026-12-25 15:02:42 UTC
 - [查看全部 AuroraWrt 25.12 发行版](https://github.com/SundayRX/AuroraWrt/releases?q=%2225.12-6.12%22)
 
 | 项目 | 此固件版本 |
 | --- | --- |
-| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-db375dd` |
-| 内核 | Linux `6.12.112` |
+| 系统 | AuroraWrt 25.12-SNAPSHOT `r0-3170b6b` |
+| 内核 | Linux `6.12.122` |
 | 布局 | 普通 110m（`immortalwrt-110m`） |
 | Wi-Fi 驱动 | MediaTek `mt_wifi` `7.6.7.3` |
 | LuCI | `26.322.27569~476b525` |
@@ -159,7 +159,7 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
 
 ## 致谢、许可与问题反馈
 
-**AuroraWrt** 依托于开源社区的长期积累：感谢 **OpenWrt / ImmortalWrt** 提供的系统底座，感谢 **MediaTek** 无线与硬件加速生态，以及 **`hanwckf`**、**`padavanonly`**、**`chasey-dev`**（`25.12` 系列初始主源码取自 `chasey-dev/immortalwrt-mt798x-rebase`，由本项目继续定制与维护）和各开源主题、组件作者的贡献。完整的上游项目列表与开源许可条款请参阅 [来源与许可](docs/sources-and-licenses.md)。
+**AuroraWrt** 基于 **OpenWrt / ImmortalWrt** 与 **Linux 6.12 LTS** 独立定制维护，感谢开源社区、**MediaTek** 无线与硬件加速生态以及 **`hanwckf`**（`bl-mt798x` 引导与无线配套）和各开源主题、组件作者的贡献。完整的上游组件归属与开源许可条款请参阅 [来源与许可](docs/sources-and-licenses.md)。
 
 在使用中遇到问题，欢迎提交 [GitHub Issue](https://github.com/SundayRX/AuroraWrt/issues)。反馈时请附上**完整 Release Tag 或编译时间、刷机方式、是否保留配置及复现步骤**，上传截图或日志前请先移除宽带账号、密码、个人配置链接及 MAC 等隐私信息。
 
@@ -170,4 +170,4 @@ AuroraWrt 25.12 默认搭载 **`luci-theme-aurora`（v1.7.1 · `Apache-2.0` 开�
   <sub>Copyright &copy; 2026 <a href="https://github.com/SundayRX">SundayRX</a></sub>
 </p>
 
-<!-- AX6000:DOCUMENTS:{"build":{"commit":"97d8fcb91241814bb181cafcb6fe57288f5a1fef","run_attempt":"1","run_id":"51207194181"},"schema":1,"templates_sha256":"c1809db67db706770e98080f8f110901f30bb34db9e8b78cfbd58e9e5f55fcd3"} -->
+<!-- AX6000:DOCUMENTS:{"build":{"commit":"3170b6b3b128fcce2d2ab28be7ac6ecea39dabfd","run_attempt":"1","run_id":"51802410096"},"schema":1,"templates_sha256":"3880212c90b3805a713c18e842f00c120c11a8bffec9b3f1477db324fcad05cf"} -->

@@ -13,7 +13,7 @@
 
 ## 核对方法与编号说明
 
-- **核对固件与软件包版本**：登录路由器进入 **状态 → 概览** 可查看固件修订号（如 `r0-<提交前7位>`）与编译时间；进入 **系统 → 软件包** 或查阅发行 ZIP 压缩包内的 `packages.txt`，可逐项核对下表「修复基线」一列对应的软件包实际安装版本。
+- **核对固件与软件包版本**：登录路由器进入 **状态 → 概览** 可查看固件修订号（如 `r0-<提交前7位>`）、内核版本与编译时间；进入 **系统 → 软件包** 或查阅发行 ZIP 压缩包内的 `packages.txt`，可逐项核对下表「修复基线」一列对应的软件包实际安装版本。公开发行版 [`AuroraWrt-25.12-Kernel-6.12-db375dd-20261222T140143Z`](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-db375dd-20261222T140143Z)（`2026-12-22`，基于 `Linux 6.12.112` 与 `libc 1.2.5-r5`）已包含除 `musl`（`CVE-2026-107891`）外的第一节至第四节全部修复；自升级至 **`Linux 6.12.122`** 与 **`libc 1.2.5-r6`** 的新版固件起，已进一步完整包含 `musl`（`CVE-2026-107891`）及 `Linux 6.12.113 ~ 6.12.122` 稳定分支累计修复。
 - **编号与公开日期口径**：
   - 已分配国际通用漏洞编号的条目同时标注 **`CVE-*`** 与对应的 GitHub 安全公告编号（**`GHSA-*`**）；
   - OpenWrt 官方已发布安全公告、尚在等待 GitHub / NVD 分配 CVE 编号的条目，以官方 **`GHSA-*`** 唯一标识并附直达链接（后续分配 CVE 后将在同一公告页自动关联）；
@@ -56,7 +56,7 @@
 
 | 漏洞编号 | 公开日期 | 严重度 | 受影响组件 | 漏洞危害与触发条件 | 修复基线 |
 | :--- | :---: | :---: | :--- | :--- | :--- |
-| `CVE-2026-98432`<br>[`GHSA-qp6h-4hvh-qqqc`](https://github.com/advisories/GHSA-qp6h-4hvh-qqqc) | `2026-10-15` | **严重**<br>(`9.8`) | Linux Kernel<br>(`net/ipv4`) | IPv4 TCP 协议栈在并发处理带 IP 选项的重传 SYN 报文或请求套接字迁移时，`inet_sock_destruct()` 与 `tcp_v4_reqsk_destructor()` 未等待 RCU 宽限期便立即释放 `inet_opt` / `ireq_opt`，触发并发无锁读取下的释放后重用（Use-After-Free），可导致内核崩溃或内存破坏 | `Linux 6.12.112`<br>回移 `v6.12.113` 提交 `11a03ce3c4a6` |
+| `CVE-2026-98432`<br>[`GHSA-qp6h-4hvh-qqqc`](https://github.com/advisories/GHSA-qp6h-4hvh-qqqc) | `2026-10-15` | **严重**<br>(`9.8`) | Linux Kernel<br>(`net/ipv4`) | IPv4 TCP 协议栈在并发处理带 IP 选项的重传 SYN 报文或请求套接字迁移时，`inet_sock_destruct()` 与 `tcp_v4_reqsk_destructor()` 未等待 RCU 宽限期便立即释放 `inet_opt` / `ireq_opt`，触发并发无锁读取下的释放后重用（Use-After-Free），可导致内核崩溃或内存破坏 | 当前基线 `Linux 6.12.122`<br>首个修复固件 `r0-856aeef`<br>（[`20261215T025452Z`](https://github.com/SundayRX/AuroraWrt/releases/tag/AuroraWrt-25.12-Kernel-6.12-856aeef-20261215T025452Z) 起已在 `6.12.112` 回移 `v6.12.113` 提交 `11a03ce3c4a6`） |
 | [`GHSA-69pg-g68q-w734`](https://github.com/openwrt/packages/security/advisories/GHSA-69pg-g68q-w734) | `2026-12-20` | **高危**<br>(`8.1` / `9.0`) | `ddns-scripts` | 当用户额外安装了 `bind-host`、`knot-host` 或 `drill` 时，针对受控域名返回的恶意 DNS TXT 记录未经严格过滤便传入 `eval` 执行，可导致以 `root` 权限执行任意命令；同时补齐 `dynamic_dns_lucihelper.sh` 对 `lookup_host` 与 `dns_server` 的字符集校验 | `ddns-scripts`<br>`2.8.4-r10` |
 | [`GHSA-qpq7-cgh5-85q3`](https://github.com/openwrt/odhcpd/security/advisories/GHSA-qpq7-cgh5-85q3) | `2026-12-19` | **高危**<br>(`7.1`) | `odhcpd-ipv6only` | 显式配置了 `dnr`（加密 DNS 发现，RFC 9463）条目时，局域网设备发送包含重复 DNR 选项请求的 DHCPv6 报文可暴露未初始化栈内存或使 `odhcpd` 崩溃（出厂默认未配置 `dnr`） | `odhcpd-ipv6only`<br>`2026.12.14~f2d9ebda-r2` |
 | [`GHSA-87q4-p8hw-cwp8`](https://github.com/openwrt/odhcpd/security/advisories/GHSA-87q4-p8hw-cwp8) | `2026-12-19` | 低危<br>(`3.1`) | `odhcpd-ipv6only` | DHCPv6 报文的 `IA_PD` 选项内包含 `IA_ADDR` 子选项时发生 1 字节越界读取 | `odhcpd-ipv6only`<br>`2026.12.14~f2d9ebda-r2` |
@@ -97,14 +97,15 @@
 
 ## 四、TLS 密码学、证书信任库与运行库
 
-涵盖系统默认 TLS 密码库 `OpenSSL 3.5`、HTTPS 下载传输库 `ustream-ssl`、`curl`、根证书信任库 `ca-bundle`、Go 服务运行时及 `libpcap`。
+涵盖系统默认 TLS 密码库 `OpenSSL 3.5`、C 标准运行库 `musl`（`libc`）、HTTPS 下载传输库 `ustream-ssl`、`curl`、根证书信任库 `ca-bundle`、Go 服务运行时及 `libpcap`。
 
 | 漏洞编号 | 公开日期 | 严重度 | 受影响组件 | 漏洞危害与触发条件 | 修复基线 |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | [`GHSA-w2jm-pvcf-5gwp`](https://github.com/openwrt/openwrt/security/advisories/GHSA-w2jm-pvcf-5gwp) | `2026-12-19` | 中危<br>(`5.9`) | `ustream-ssl`<br>(`libustream-openssl`) | `uclient-fetch`（系统内置 `wget`）发起 HTTPS 请求遇到服务端证书与目标域名不匹配时，此前仍在断开连接前向对端发出了 HTTP 请求路径、查询参数、认证凭据及 POST 内容，可被持有其他合法证书的网络中间人读取 | `libustream-openssl20201210`<br>`2026.03.01~99f1c0db-r2` |
 | [`CVE-2026-124709`](https://github.com/advisories/GHSA-v2xh-2vwr-xq7g)<br>`CVE-2026-120666` · `CVE-2026-121482`<br>`CVE-2026-107493` · `CVE-2026-107494`<br>`CVE-2026-107496` · `CVE-2026-95691`<br>`CVE-2026-95692` · [`CVE-2026-84785`](https://github.com/advisories/GHSA-p7pj-vwgw-498c)<br>`CVE-2026-84786` · [`CVE-2026-88822`](https://github.com/advisories/GHSA-m2vh-6qf5-47p9)<br>`CVE-2026-88823` · [`CVE-2026-35190`](https://github.com/advisories/GHSA-r3mj-hq6x-h82q) | `2026-11-10`<br>~<br>`2026-12-01` | **高危**<br>(`7.5` ~ 低危) | `openssl`<br>(`libopenssl3`) | 修复 QUIC 拒绝流与重叠 `CRYPTO` 帧释放后重用及乱序分片内存耗尽、AES-SIV 延迟附加认证数据（AAD）静默跳过完整性校验、`PEM_X509_INFO_read_bio_ex()` 解析失败悬挂指针、DANE 客户端空指针崩溃及 Suite B 证书标志校验等 13 项安全问题 | `libopenssl3`<br>`3.5.10-r1` |
 | `ca-certificates 20261130`<br>（`emSign ECC Root CA - G3`） | `2026-11-30` | 中危 | `ca-bundle` | 停止信任曾签发弱私钥中级 CA 证书的 `emSign ECC Root CA - G3` 根证书，并同步更新系统 HTTPS 根证书信任库 | `ca-bundle`<br>`20261130-r1` |
-| `CVE-2026-111943`<br>(`GO-2026-6809`) | `2026-10-20` | 中危 | `golang`<br>（内置 Go 服务运行时） | Go 标准库 `crypto/x509` 证书链校验新增弱私钥中级 CA 证书拦截列表，防止基于受影响中级证书伪造 TLS 信任链 | `Go`<br>`1.26.10` |
+| `CVE-2026-107891`<br>[`GHSA-mr8f-pr8h-27pc`](https://github.com/advisories/GHSA-mr8f-pr8h-27pc) | `2026-11-05` | **高危** | `musl`<br>(`libc`) | `regcomp()` 编译超长或深层重复计数的不受信任正则表达式时发生有符号整数溢出，可能导致缓冲区分配长度计算错误与堆内存越界写；同步官方溢出检查与模式长度上限补丁 | `libc`<br>`1.2.5-r6`<br>（随 `Linux 6.12.122` 批次起集成；`db375dd` 及更早版本为 `1.2.5-r5`） |
+| `CVE-2026-111943`<br>(`GO-2026-6809`) | `2026-10-20` | 中危 | `golang`<br>（内置 Go 服务运行时） | Go 标准库 `crypto/x509` 证书链校验新增弱私钥中级 CA 证书拦截列表，防止基于受影响中级证书伪造 TLS 信任链 | 编译期内置 `Go 1.26.10`<br>（`AuroraWrt 25.12` 首发正式版起） |
 | `CVE-2026-92392`<br>[`GHSA-7jvw-75gf-2h34`](https://github.com/advisories/GHSA-7jvw-75gf-2h34) | `2026-10-14` | **高危**<br>(`8.1`) | `curl`<br>`libcurl4` | 执行 HTTP/2 上传时收到服务端返回的 `RST_STREAM` 重置帧后连接状态处置不当，可触发异常内存访问并导致客户端崩溃 | `curl`<br>`8.23.0-r1` |
 | [`CVE-2026-0799`](https://github.com/advisories/GHSA-w3r6-8g24-54m5)<br>`CVE-2026-6244` · `CVE-2026-6554`<br>`CVE-2026-18238` · `CVE-2026-18313`<br>`CVE-2026-31911` · `CVE-2026-31912` | `2026-09-05` | **高危**<br>(`8.7` ~ `5.5`) | `libpcap1`<br>（分组过滤与解析库） | BPF 过滤器解释器缺少暂存内存寄存器下标边界检查（可致进程地址空间越界读写）、立即数除零崩溃、非法指令码触发 `abort()` 及循环死锁缺陷 | `libpcap1`<br>`1.10.7-r1` |
 
@@ -123,13 +124,20 @@
 | `zlib`（32 位 ARM NEON 旧汇编） | `CVE-2022-37434` | 该问题仅影响启用了旧版 32 位 ARM NEON 优化解压路径的 32 位目标；Redmi AX6000 为 64 位 `aarch64` 架构，未使用该代码路径 |
 | `kmod-nat46` 与异构芯片驱动 | `GHSA-hrc2-34cc-g8m5`、`CVE-2025-68187`、`CVE-2026-68330`、`CVE-2026-68356` | 固件未预装 `map` / `464xlat` / `kmod-nat46`；后三项 CVE 属于 Airoha 平台以太网/MDIO 驱动，MT7986 平台不编译相关驱动 |
 | 可选软件包与第三方 LuCI 应用 | `GHSA-3367-p84m-h68p`（`usteer`）、`GHSA-m288-p5wf-f8fq`（`pbr`）、`GHSA-fr65-rh45-fmwp`（`udpspeeder`）、`CVE-2026-46433`（`lldpd`）、`CVE-2026-63379+`（`libevent2`）、`GHSA-66wf-c49f-5whc`（`luci-app-travelmate`）、`GHSA-p5pg-wcpc-qg27`（`luci-app-unbound`）、`GHSA-4h7q-j9hv-2536`（`luci-app-uhttpd`） | 出厂镜像均未预装上述可选包；若用户自行通过软件源额外安装第三方可选包，请及时同步对应软件源的新版本 |
-| `musl` C 标准库（待工具链周期同步） | `CVE-2026-107891` | 仅在调用 `regcomp()` 编译**外部不受信任的正则表达式**时可能触发整数溢出；固件内置服务无外部未授信正则编译入口，已纳入后续工具链整体更新排期 |
+
+---
+
+<a id="planned-updates"></a>
+
+## 六、已知待同步与评估中的项目
+
+截至当前维护基线（`Linux 6.12.122` / `libc 1.2.5-r6`），本页登记核对的 OpenWrt 25.12 系列公开安全公告条目均已完成同步修复，当前暂无已确认受影响且挂起待同步的公开漏洞条目。后续上游新披露或需跨工具链、内核及第三方预编译组件进一步核实的项目将在此分节公示。
 
 ---
 
 <a id="reporting"></a>
 
-## 六、私密安全漏洞报告
+## 七、私密安全漏洞报告
 
 如在 **AuroraWrt** 固件或内置组件中发现潜在安全隐患，请通过本仓库已启用的 GitHub 官方私密通道提交，**切勿在公开 Issue 中直接贴出未修复的利用细节或含个人敏感配置的数据**：
 
